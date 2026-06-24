@@ -50,6 +50,7 @@ xs = [[2,3,-1],
       [1,1,-1]]
 
 ys = [1,-1,-1,1]
+#the loss function and training
 for k in range(10):
     ypred = [n(x) for x in xs]
     loss = sum([(yout-ygt)**2 for ygt, yout in zip(ys, ypred)])

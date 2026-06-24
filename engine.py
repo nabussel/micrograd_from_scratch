@@ -13,6 +13,8 @@ class Value:
     def __repr__(self):
         return f"Value(data ={self.data})"
     
+    def __radd__(self, other): 
+        return self + other
     
     def __add__(self, other):
         other = other if isinstance(other, Value) else Value(other)
@@ -49,11 +51,17 @@ class Value:
     def __truediv__(self, other):
         return self*other**-1
     
+    def __rtruediv__(self, other):
+        return other*self**-1
+    
     def __neg__(self):
         return self*-1
     
     def __sub__(self, other):
         return self + (-other)
+    
+    def __rsub__(self, other):
+        return other + (-self)
     
     def tanh(self):
         x = self.data
@@ -101,5 +109,8 @@ x1w1 = x1*w1; x1w1.label = 'x1*w1'
 x2w2 = x2*w2; x2w2.label = 'x2*w2'
 x1w1x2w2 = x1w1 + x2w2; x1w1x2w2.label = 'x1*w1 + x2*w2'
 n = x1w1x2w2 + b; n.label = 'n'
-o = (2*n); o.label = 'o'
-o.backward()
+o = n.tanh(); o.label = 'o'
+topo = o.backward()
+
+for node in topo:
+    print(f"{node.label:20s} data={node.data: .6f} grad={node.grad: .6f} op={node._op}")
